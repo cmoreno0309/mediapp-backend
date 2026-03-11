@@ -15,11 +15,11 @@ public class PatientDTO {
     @NotNull
     //@NotBlank
     //@NotEmpty
-    @Size(min = 3, max = 70)
+    @Size(min = 3, max = 70, message = "{firstname.size}")
     private String firstName;
 
     @NotNull
-    @Size(min = 3, max = 70)
+    @Size(min = 3, max = 70, message = "{lastname.size}")
     private String lastName;
 
     @NotNull
@@ -29,10 +29,10 @@ public class PatientDTO {
     private String address;
 
     @NotNull
-    @Pattern(regexp = "[0-9]+")
+    @Pattern(regexp = "[0-9]+", message = "{phone.regex}")
     private String phone;
 
     @NotNull
-    @Email
+    @Email(message = "{email.valid}")
     private String email;
 }

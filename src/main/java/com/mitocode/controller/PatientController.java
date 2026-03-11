@@ -6,6 +6,9 @@ import com.mitocode.service.IPatientService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -16,10 +19,13 @@ import java.util.List;
 @RestController
 @RequestMapping("/v1/patients")
 @RequiredArgsConstructor
+//@CrossOrigin(origins = "*")
 public class PatientController {
 
     //@Autowired
     private final IPatientService service;
+
+    @Qualifier("defaultMapper")
     private final ModelMapper modelMapper;
 
     @GetMapping
@@ -70,6 +76,13 @@ public class PatientController {
         service.delete(id);
         //return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/pageable")
+    public ResponseEntity<Page<Patient>> listPage(Pageable pageable) throws Exception {
+        Page<Patient> page = service.listPage(pageable);
+
+        return ResponseEntity.ok(page);
     }
 
     private Patient convertToEntity(PatientDTO dto){
